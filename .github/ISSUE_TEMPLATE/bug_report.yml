@@ -1,0 +1,68 @@
+name: Bug report
+description: Something in Toros does not work as described
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Two rules keep this useful:
+
+        - **Never paste secrets, tokens, private paths or terminal output you would not publish.**
+        - One problem per issue, with the steps that reproduce it.
+  - type: input
+    id: version
+    attributes:
+      label: Toros version
+      description: Settings (⌘,) → About
+      placeholder: 0.1.4
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and chip
+      description:  → About This Mac, or `sw_vers` and `uname -m`
+      placeholder: macOS 26.0, arm64 (Apple silicon)
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it?
+      options:
+        - install.sh (curl | bash)
+        - Downloaded the DMG in a browser
+        - Updated from an older Toros version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Toros on a project folder with a git repository
+        2. Split the pane (⌘D) and run `top`
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Screenshots help. Crop them to the window.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Does it happen with a fresh settings folder? Does it happen in the other terminal engine?
+    validations:
+      required: false

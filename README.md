@@ -18,10 +18,21 @@ macOS 14 or newer (Apple silicon and Intel builds in one app).
 curl -fsSL https://raw.githubusercontent.com/ardakaano/toros-releases/main/install.sh | bash
 ```
 
-It downloads the newest DMG, verifies its SHA-256, copies **Toros.app** to `/Applications` and opens it. No `sudo`. Read the [script](install.sh) first if you like.
+It downloads the newest DMG, checks its SHA-256 against the published `.sha256` file (a missing checksum aborts the install), verifies the Developer ID signature and the notarization ticket, copies **Toros.app** to `/Applications` and opens it. No `sudo`. Read the [script](install.sh) first if you like.
+
+Flags, if you need them:
+
+```sh
+bash install.sh --help                    # everything below, documented
+bash install.sh --version 0.1.2           # install a specific release
+bash install.sh --dest ~/Applications     # install somewhere else
+bash install.sh --no-open --quiet         # no launch, less output
+```
+
+With `curl … | bash` the same knobs are environment variables: `TOROS_VERSION`, `TOROS_DEST`, `TOROS_NO_OPEN`, `TOROS_QUIET`.
 
 Prefer to do it by hand? Download `Toros-<version>.dmg` from [Releases](../../releases), check it against the `.sha256` file
-(`shasum -a 256 -c Toros-*.dmg.sha256`), and drag Toros to Applications.
+(`shasum -a 256 -c Toros-*.dmg.sha256`), and drag Toros to Applications. Every release ships a `.dmg`, its `.sha256`, and the notes in [CHANGELOG.md](CHANGELOG.md).
 
 ## Update
 
@@ -55,6 +66,11 @@ Verify it yourself: `spctl --assess --type execute -vv /Applications/Toros.app` 
 
 Each release is tested end-to-end on the exact binary you download (real shells, vim, nano, top, resize, split panes, copy/paste, git/port/process indicators, launching Claude Code, OpenCode and Codex).
 Not yet verified: Intel Macs, macOS 14/15, VoiceOver. The notes of each release list the current numbers and known gaps.
+
+## Release history
+
+[CHANGELOG.md](CHANGELOG.md) mirrors the notes of every release, newest first, with the asset names and checksums.
+The same text is on the [Releases page](../../releases), which also feeds the in-app update check.
 
 ## Report a problem
 
