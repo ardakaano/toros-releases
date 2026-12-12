@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <channel>
+        <title>Toros</title>
+        <link>https://github.com/ardakaano/toros-releases</link>
+        <description>Toros updates. New items appear here when scripts/sparkle-appcast.sh signs a release.</description>
+        <language>en</language>
+    </channel>
+</rss>
