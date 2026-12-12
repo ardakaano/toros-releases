@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# SOURCE OF TRUTH. This file (scripts/install.sh in the private Toros repo) is canonical.
+# The copy on ardakaano/toros-releases main must be updated from this file when publishing.
+# publish-release.sh reminds you to copy it; it never force-pushes that repo.
+#
 # Installs the latest Toros release into /Applications.
 #
 #   curl -fsSL https://raw.githubusercontent.com/ardakaano/toros-releases/main/install.sh | bash
@@ -27,7 +31,7 @@ set -euo pipefail
 REPO="${TOROS_REPO:-ardakaano/toros-releases}"
 DEST="${TOROS_DEST:-/Applications}"
 QUIET="${TOROS_QUIET:-}"
-TAG=""
+TAG="${TOROS_VERSION:-}"
 OPEN_AFTER=1
 [ -n "${TOROS_NO_OPEN:-}" ] && OPEN_AFTER=0
 
@@ -36,7 +40,7 @@ die() { printf 'Toros installer: %s\n' "$*" >&2; exit 1; }
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    -h|--help) sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) awk 'NR == 1 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"; exit 0 ;;
     -V|--version) [ $# -ge 2 ] || die "$1 needs a value"; TAG="$2"; shift 2 ;;
     --version=*) TAG="${1#*=}"; shift ;;
     -d|--dest) [ $# -ge 2 ] || die "$1 needs a value"; DEST="$2"; shift 2 ;;
